@@ -4,7 +4,7 @@ Static showcase site for the Science & Deep Tech vertical of Solo Empire. It sho
 testing only: one home page and one service page, built from data in `lib/`.
 
 - Visual world: Lab notebook for commercialization
-- Vercel project: `solo-agency-science-deep-tech` (live: https://solo-agency-science-deep-tech.vercel.app, deployed by Vercel CLI; it can lag `main`, see `PRODUCT.md`)
+- Vercel project: `solo-agency-science-deep-tech` (live: https://solo-agency-science-deep-tech.vercel.app, Git-linked, a push to `main` starts a deploy; see `PRODUCT.md`)
 - Routes: `/`, `/services/`, `/services/deep-tech-commercialization-map/`
 - Commercial status: `target` / P3 (เตรียมไว้ใน portfolio)
 - No database, authentication, API, payment, lead form or customer data.

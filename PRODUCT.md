@@ -36,9 +36,8 @@ send anything.
 ## Live URL and deploy state
 
 - Live: https://solo-agency-science-deep-tech.vercel.app (HTTP 200 on 2026-10-23).
-- The Vercel project `solo-agency-science-deep-tech` has no Git link, so a push to `main` does not deploy. The last production deployment
-  is the CVE patch (2026-10-23 12:02, Vercel CLI, commit 31df74f). The L2 commits (tests, Sentry, CI, heading spacing) stay
-  undeployed until the owner connects Vercel Git to `bookchaowalit-agency/agency-science-deep-tech-web` (owner action D9).
+- The Vercel project `solo-agency-science-deep-tech` is Git-linked to `bookchaowalit-agency/agency-science-deep-tech-web`, production branch `main`, so a push to `main` starts a production deploy (production updates once the build succeeds)
+  (verified 2026-11-28 via the Vercel API); production was at `main` HEAD de509d5 (Git-sourced deploy) on that date. CI and the Vercel deploy run separately.
 - `NEXT_PUBLIC_SENTRY_DSN` is set on the Vercel project (Sentry project `agency-science-deep-tech-web`, org `personal-yu0`); it takes
   effect with the next deployment.
 
