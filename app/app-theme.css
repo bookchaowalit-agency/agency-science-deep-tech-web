@@ -1,0 +1,22 @@
+/*
+ * Science & Deep Tech visual world (lab paper / cobalt / signal green), expressed in the design-floor token names.
+ * Loaded after design-floor/tokens.css, which stays an unchanged copy (ADR-0007).
+ */
+
+:root {
+  --color-bg: #edf5f4;
+  --color-surface: #dcebea;
+  --color-fg: #102d40;
+  --color-fg-muted: #4f6a74;
+  --color-accent: #83b936;
+  --color-accent-fg: #102d40;
+  --color-border: #a9c2c4;
+  --color-focus: #102d40; /* the focus ring is --ink: ux-floor.css falls back to it */
+
+  /* next/font/local exposes the renamed Noto faces as these variables. */
+  --font-sans: var(--font-sans-thai), Arial, sans-serif;
+  --font-serif: var(--font-serif-thai), Georgia, "Times New Roman", serif;
+  /* The original mono stack for Latin; Thai glyphs the monospace font lacks fall through to the Thai face
+     after it, not to an OS font. */
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace, var(--font-sans-thai);
+}
