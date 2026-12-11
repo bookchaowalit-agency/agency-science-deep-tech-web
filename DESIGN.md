@@ -8,6 +8,17 @@
 
 หน้าแรกเริ่มด้วย promise ที่อธิบายการตัดสินใจที่ช่วยได้ ต่อด้วย thesis, working artifact, buyer/offer/status signal และ CTA ไปยัง scope ที่มีจริง
 
+
+## Identity (round 2, 2026-12-11)
+
+Own mark, header, nav, button, heading style and hero drawing, so the site no longer shares the agency number box, nav, button and the repeated heading style.
+
+- **Paper**: warm notebook paper `#f6f5ea` with a dot grid (the square grid read like the technology blueprint); panel `#e9ebd8`, muted `#4a6470` (5.73:1 on the page, 5.18:1 on the panel). Table below updated.
+- **Mark**: an Erlenmeyer flask with a lime sample inside an orbit, `components/site-mark.tsx` (also service pages, footer).
+- **Nav**: taped page tabs (p.02 / p.06 / →), slightly tilted (flat with reduced motion). **Button**: dark label tape with a lime tape corner.
+- **Headings**: the problem heading is swiped with a lime highlighter; the other entry headings get a wavy hand-drawn underline.
+- **Hero artifact (Fig. 1)**: `components/lab-sketch.tsx`, larger — orbit model (TECH), a molecule chain (IP), a flask, and a plot whose points with error bars run into a dashed "unknowns" band (MARKET). No data or result is shown.
+
 ## Signature artifact
 
 A research-to-market trace with its unknowns still visible.
@@ -44,14 +55,14 @@ Vendored `app/design-floor/tokens.css` (header `css-vars` 1.0.0, แก้ไม
 
 | Token | ค่า | หมายเหตุ |
 |---|---|---|
-| `--color-bg` | `#edf5f4` | พื้นหลัง (`--bg`) |
-| `--color-surface` | `#dcebea` | panel (`--panel`) |
-| `--color-fg` | `#102d40` | ตัวอักษรหลัก (`--ink`) 12.89:1 บนพื้นหลัง |
-| `--color-fg-muted` | `#4f6a74` | ตัวอักษรรอง (`--muted`) 5.2:1 บนพื้นหลัง, 4.69:1 บน panel |
+| `--color-bg` | `#f6f5ea` | พื้นหลัง (`--bg`) |
+| `--color-surface` | `#e9ebd8` | panel (`--panel`) |
+| `--color-fg` | `#102d40` | ตัวอักษรหลัก (`--ink`) 13.03:1 บนพื้นหลัง |
+| `--color-fg-muted` | `#4a6470` | ตัวอักษรรอง (`--muted`) 5.73:1 บนพื้นหลัง, 5.18:1 บน panel |
 | `--color-accent` | `#83b936` | สีเน้น (`--accent`) |
 | `--color-accent-fg` | `#102d40` | ตัวอักษรบนพื้นสีเน้น 6.09:1 (ยังไม่มีหน้าไหนใช้) |
 | `--color-border` | `#a9c2c4` | เส้น (`--line`) |
-| `--color-focus` | `#102d40` | focus ring ใช้ `--ink` ตาม ux-floor.css, 12.89:1 บนพื้นหลัง (เกณฑ์ ≥ 3:1) |
+| `--color-focus` | `#102d40` | focus ring ใช้ `--ink` ตาม ux-floor.css, 13.03:1 บนพื้นหลัง (เกณฑ์ ≥ 3:1) |
 | `--font-sans` / `--font-serif` | Noto Sans Thai / Noto Serif Thai ผ่าน `next/font/local` | |
 | `--font-mono` | SFMono / Consolas / Liberation Mono / monospace ของระบบ แล้วต่อด้วย Noto Sans Thai | ตัวไทยในป้าย mono ใช้ Noto เมื่อ monospace ของระบบไม่มีตัวไทย ซึ่งเป็นกรณีปกติ |
 

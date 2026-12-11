@@ -325,3 +325,67 @@ a { color: inherit; }
   .nb-note { transform: none; }
   .nb-footer { padding-left: 0; }
 }
+
+/* Identity round 2 (2026-12-11): warm notebook paper with a dot grid (the square grid read like the technology
+   blueprint), its own mark (a flask inside an orbit), nav as taped page tabs, a label-tape button, the problem
+   heading swiped with a lime highlighter, and a larger notebook sketch (orbit model, molecule, flask and a plot
+   that turns into unknowns) as Fig. 1. Replaces the shared number box, nav, button and heading style. */
+.nb-shell { background-image: radial-gradient(circle, color-mix(in srgb, var(--line) 85%, var(--bg)) 1.3px, transparent 1.6px); background-size: 22px 22px; }
+.site-mark { display: inline-flex; flex: none; }
+.site-mark svg { display: block; width: 48px; height: 48px; }
+.site-mark-sm svg { width: 28px; height: 28px; }
+.mk-flask { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.mk-liquid { fill: var(--accent); }
+.mk-orbit { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.mk-electron { fill: var(--ink); }
+.pseo-header .site-mark svg { width: 42px; height: 42px; }
+
+.nb-shell .nb-header .brand strong { font-family: var(--serif); font-size: 19px; font-weight: 700; }
+.nb-tabs { gap: 10px !important; }
+.nb-shell .nb-tabs a { position: relative; gap: 8px; padding: 0 14px; color: var(--ink); background: var(--bg); border: 1px solid var(--ink); border-radius: 2px; box-shadow: 3px 3px 0 color-mix(in srgb, var(--ink) 18%, transparent); font-weight: 600; text-decoration: none; transform: rotate(-1.5deg); }
+.nb-shell .nb-tabs a:nth-child(2) { transform: rotate(1deg); }
+.nb-shell .nb-tabs a::before { position: absolute; top: -8px; left: 50%; width: 34px; height: 12px; background: color-mix(in srgb, var(--accent) 60%, transparent); content: ''; transform: translateX(-50%) rotate(-4deg); }
+.nb-shell .nb-tabs a span { color: var(--muted); font-family: var(--mono); font-size: 12px; }
+.nb-shell .nb-tabs a:hover { color: var(--ink); background: color-mix(in srgb, var(--accent) 45%, var(--bg)); }
+
+/* Button: a strip of dark label tape with a lime tape corner. */
+.nb-shell .primary-link { position: relative; gap: 14px; min-height: 50px; padding: 0 22px; color: var(--inverse-ink); background: var(--inverse); border: 0; border-radius: 3px; font-family: var(--mono); font-size: 15px; font-weight: 700; text-decoration: none; transform: rotate(-.8deg); }
+.nb-shell .primary-link::before { position: absolute; top: -7px; left: -10px; width: 40px; height: 14px; background: color-mix(in srgb, var(--accent) 70%, transparent); content: ''; transform: rotate(-24deg); }
+.nb-shell .primary-link:hover { color: var(--ink); background: var(--accent); }
+.nb-shell .readiness-note .readiness-link { padding: 0 14px; border: 1.5px dashed currentColor; border-radius: 3px; text-decoration: none; }
+
+/* Headings: the problem heading swiped with a highlighter; the others get a hand-drawn underline. */
+.nb-shell .nb-body h2.nb-highlight span { padding: 0 6px; background: linear-gradient(transparent 45%, color-mix(in srgb, var(--accent) 60%, var(--bg)) 45%, color-mix(in srgb, var(--accent) 60%, var(--bg)) 92%, transparent 92%); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.nb-shell .nb-body h2:not(.nb-highlight) { text-decoration: underline wavy color-mix(in srgb, var(--accent) 80%, var(--ink)); text-decoration-thickness: 1.5px; text-underline-offset: .32em; }
+
+/* Fig. 1: larger sketch. */
+@media (min-width: 1001px) { .nb-shell .nb-objective-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.nb-shell .nb-figure .ls-art { min-height: 0; border: 0; background: transparent; }
+.ls-art svg { display: block; width: 100%; height: auto; }
+.ls-orbit { fill: none; stroke: var(--ink); stroke-width: 1.3; }
+.ls-nucleus { fill: var(--accent); stroke: var(--ink); stroke-width: 1.5; }
+.ls-electron { fill: var(--ink); }
+.ls-atom { fill: var(--accent); stroke: var(--ink); stroke-width: 1.2; }
+.ls-mol path, .ls-mol line { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; }
+.ls-arrow { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; }
+.ls-ink { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.ls-liquid { fill: color-mix(in srgb, var(--accent) 70%, var(--bg)); }
+.ls-bubble { fill: var(--bg); stroke: var(--ink); stroke-width: 1.2; }
+.ls-tick { stroke: var(--ink); stroke-width: 1.4; }
+.ls-unknown { fill: color-mix(in srgb, var(--accent) 14%, transparent); stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 5; }
+.ls-fit { fill: none; stroke: var(--ink); stroke-width: 2.2; }
+.ls-fit-dash { stroke-dasharray: 7 6; }
+.ls-fit-faint { stroke: var(--muted); stroke-width: 1.5; }
+.ls-err { stroke: var(--muted); stroke-width: 1.4; }
+.ls-pt { fill: var(--accent); stroke: var(--ink); stroke-width: 1.6; }
+.ls-hand { fill: var(--ink); font-family: var(--mono); font-size: 14px; font-weight: 700; letter-spacing: .06em; }
+.ls-hand-muted { fill: var(--muted); font-style: italic; font-weight: 400; }
+
+.nb-shell .nb-footer { display: flex; align-items: center; }
+.nb-footer-name { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+
+@media (max-width: 650px) {
+  .nb-tabs { margin-left: 0 !important; }
+  .nb-shell .nb-tabs a { padding: 0 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .nb-shell .nb-tabs a, .nb-shell .primary-link { transform: none; } }

@@ -8,19 +8,11 @@ import { site } from '@/lib/site';
 import { serviceFlow } from '@/lib/service-flow';
 import { FlowDiagram } from '@bookchaowalit/ui-flow-diagram';
 import '@bookchaowalit/ui-flow-diagram/styles.css';
+import { SiteMark } from '@/components/site-mark';
+import { LabSketch } from '@/components/lab-sketch';
 
 // Lab notebook page: grid paper, a margin column with entry numbers, and the copy written as notebook entries
 // (objective, hypothesis = problem, method = offer/scope, apparatus = asset, notes = fit, procedure, sign-off).
-
-function LabTrace() {
-  return (
-    <div className="artifact artifact-labnote" aria-hidden="true">
-      <span className="lab-orbit orbit-one" /><span className="lab-orbit orbit-two" />
-      <span className="lab-node lab-node-a" /><span className="lab-node lab-node-b" /><span className="lab-node lab-node-c" />
-      <strong>TECH → IP → MARKET</strong><small>unknowns remain visible</small>
-    </div>
-  );
-}
 
 function Entry({ no, kind, id, labelledBy, className = '', children }: { no: string; kind: string; id?: string; labelledBy?: string; className?: string; children: ReactNode }) {
   return (
@@ -42,10 +34,10 @@ export default function HomePage() {
     <div className={`site-shell nb-shell archetype-${site.design.archetype}`} data-site={site.slug}>
       <header className="site-header nb-header">
         <a className="brand" href="#top">
-          <span className="brand-mark" aria-hidden="true">{String(site.number).padStart(2, '0')}</span>
+          <SiteMark />
           <span><strong>{site.name}</strong><small>{site.thaiName}</small></span>
         </a>
-        <nav aria-label="เมนูหลัก"><a href="#offer">ขอบเขต</a><a href="#readiness">ความพร้อม</a><Link href={servicePath}>บริการ</Link></nav>
+        <nav aria-label="เมนูหลัก" className="nb-tabs"><a href="#offer"><span aria-hidden="true">p.02</span>ขอบเขต</a><a href="#readiness"><span aria-hidden="true">p.06</span>ความพร้อม</a><Link href={servicePath}><span aria-hidden="true">→</span>บริการ</Link></nav>
       </header>
 
       <main id="main-content" className="nb-page">
@@ -71,14 +63,14 @@ export default function HomePage() {
             </div>
             <figure className="nb-figure">
               <span className="nb-tape" aria-hidden="true" />
-              <LabTrace />
+              <LabSketch />
               <figcaption><span aria-hidden="true">Fig. 1 — </span><span lang="en">{site.design.artifactCaption}</span></figcaption>
             </figure>
           </div>
         </section>
 
         <Entry no="01" kind="Hypothesis" labelledBy="nb-hypothesis">
-          <h2 id="nb-hypothesis">โจทย์ที่ต้องทำให้เห็นชัด</h2>
+          <h2 id="nb-hypothesis" className="nb-highlight"><span>โจทย์ที่ต้องทำให้เห็นชัด</span></h2>
           <p className="nb-handwriting">{site.problem}</p>
         </Entry>
 
@@ -117,7 +109,7 @@ export default function HomePage() {
           </div>
         </Entry>
 
-        <footer className="site-footer nb-footer"><span>SE / {site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
+        <footer className="site-footer nb-footer"><span className="nb-footer-name"><SiteMark className="site-mark-sm" />SE / {site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
       </main>
     </div>
   );

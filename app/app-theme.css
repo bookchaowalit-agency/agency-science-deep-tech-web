@@ -4,10 +4,10 @@
  */
 
 :root {
-  --color-bg: #edf5f4;
-  --color-surface: #dcebea;
+  --color-bg: #f6f5ea; /* warm notebook paper (was #edf5f4 until 2026-12-11) */
+  --color-surface: #e9ebd8;
   --color-fg: #102d40;
-  --color-fg-muted: #4f6a74;
+  --color-fg-muted: #4a6470;
   --color-accent: #83b936;
   --color-accent-fg: #102d40;
   --color-border: #a9c2c4;
