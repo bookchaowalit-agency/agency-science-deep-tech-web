@@ -14,6 +14,20 @@ A research-to-market trace with its unknowns still visible.
 
 Artifact ใช้ geometry ที่อธิบายภาษาของ vertical นี้และทำหน้าที่เป็น evidence loom: buyer → problem → offer → readiness
 
+## Page structure
+
+หน้าแรกเป็นหน้าสมุดบันทึกแล็บ (lab notebook): พื้นกระดาษกราฟ มีคอลัมน์ขอบซ้ายที่มีเส้นขอบสีเขียวและเลข ENTRY ทุกส่วนเขียนเป็น entry ต่อกันลงมา (`app/page.tsx`, CSS `.nb-*` ใน `app/globals.css`)
+
+- หัวหน้า (page head): buyer / offer / สถานะ เป็นช่องฟอร์มขีดเส้นใต้ แทนแถว signal 3 ช่อง
+- ENTRY 00 Objective (`#top`): promise (h1), thesis, CTA, ลิงก์ service page และ artifact เป็นรูปที่แปะเทปไว้ (Fig. 1 + caption)
+- ENTRY 01 Hypothesis: problem เขียนเป็นตัว serif ใหญ่บนเส้นบรรทัดจุด
+- ENTRY 02 Method (`#offer`): offer, offerDetail และ scope เป็นรายการ Step 1–4
+- ENTRY 03 Apparatus: asset แยกเป็นป้ายอุปกรณ์ A1–A3
+- ENTRY 04 Notes: fit เป็นโน้ตแปะสีเขียวอ่อน
+- ENTRY 05 Procedure (`#flow`): FlowDiagram
+- ENTRY 06 Sign-off (`#readiness`): readiness เป็นกล่องลงนามท้ายหน้า มีลิงก์ portfolio หนึ่งลิงก์
+- จอแคบ: คอลัมน์ขอบกลายเป็นแถวป้าย ENTRY เหนือเนื้อหา เส้นขอบเขียวย้ายไปด้านซ้ายของแต่ละ entry
+
 ## Boundaries
 
 สถานะ commercial คือ target / P3; URL นี้เป็น showcase เท่านั้น ไม่ใช่หลักฐานว่ามีลูกค้า agency, ไม่รับข้อมูลลูกค้า, ไม่ใช่คำแนะนำ regulated และไม่เปลี่ยนงาน freelance/client เดิมให้เป็น agency traction
