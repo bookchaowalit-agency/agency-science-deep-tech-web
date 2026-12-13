@@ -12,12 +12,12 @@ import { SiteMark } from '@/components/site-mark';
 import { LabSketch } from '@/components/lab-sketch';
 
 // Lab notebook page: grid paper, a margin column with entry numbers, and the copy written as notebook entries
-// (objective, hypothesis = problem, method = offer/scope, apparatus = asset, notes = fit, procedure, sign-off).
+// (promise, problem, offer/scope, asset, fit, workflow, readiness). The margin carries numbers only.
 
-function Entry({ no, kind, id, labelledBy, className = '', children }: { no: string; kind: string; id?: string; labelledBy?: string; className?: string; children: ReactNode }) {
+function Entry({ no, id, labelledBy, className = '', children }: { no: string; id?: string; labelledBy?: string; className?: string; children: ReactNode }) {
   return (
     <section id={id} className={`nb-entry ${className}`} aria-labelledby={labelledBy}>
-      <p className="nb-margin" aria-hidden="true"><span>ENTRY {no}</span><b lang="en">{kind}</b></p>
+      <p className="nb-margin" aria-hidden="true"><span>ENTRY {no}</span></p>
       <div className="nb-body">{children}</div>
     </section>
   );
@@ -48,7 +48,7 @@ export default function HomePage() {
         </dl>
 
         <section id="top" className="nb-entry nb-objective" aria-labelledby="nb-title">
-          <p className="nb-margin" aria-hidden="true"><span>ENTRY 00</span><b lang="en">Objective</b></p>
+          <p className="nb-margin" aria-hidden="true"><span>ENTRY 00</span></p>
           <div className="nb-body nb-objective-body">
             <div className="nb-objective-copy">
               <h1 id="nb-title"><LangText text={site.promise} /></h1>
@@ -69,12 +69,12 @@ export default function HomePage() {
           </div>
         </section>
 
-        <Entry no="01" kind="Hypothesis" labelledBy="nb-hypothesis">
+        <Entry no="01"labelledBy="nb-hypothesis">
           <h2 id="nb-hypothesis" className="nb-highlight"><span>โจทย์ที่ต้องทำให้เห็นชัด</span></h2>
           <p className="nb-handwriting">{site.problem}</p>
         </Entry>
 
-        <Entry no="02" kind="Method" id="offer" labelledBy="nb-method">
+        <Entry no="02"id="offer" labelledBy="nb-method">
           <h2 id="nb-method">{site.offer}</h2>
           <p className="nb-lede">{site.offerDetail}</p>
           <h3 className="nb-subhead">ขอบเขตตั้งต้น</h3>
@@ -83,22 +83,22 @@ export default function HomePage() {
           </ol>
         </Entry>
 
-        <Entry no="03" kind="Apparatus" labelledBy="nb-apparatus" className="nb-compact">
+        <Entry no="03"labelledBy="nb-apparatus" className="nb-compact">
           <h2 id="nb-apparatus">สิ่งที่ต้อง build</h2>
           <ul className="nb-apparatus">{apparatus.map((item) => <li key={item}><LangText text={item} /></li>)}</ul>
         </Entry>
 
-        <Entry no="04" kind="Notes" labelledBy="nb-notes" className="nb-compact">
+        <Entry no="04"labelledBy="nb-notes" className="nb-compact">
           <h2 id="nb-notes">fit ตอนนี้</h2>
           <p className="nb-note">{site.fit}</p>
         </Entry>
 
-        <Entry no="05" kind="Procedure" id="flow" labelledBy="flow-title" className="nb-flow">
+        <Entry no="05"id="flow" labelledBy="flow-title" className="nb-flow">
           <h2 id="flow-title">ขั้นตอนทำงาน</h2>
           <FlowDiagram spec={serviceFlow} ariaLabel={`${site.offer}: ${pseoService.workflow.join(' → ')}`} />
         </Entry>
 
-        <Entry no="06" kind="Sign-off" id="readiness" labelledBy="nb-signoff" className="nb-signoff">
+        <Entry no="06"id="readiness" labelledBy="nb-signoff" className="nb-signoff">
           <h2 id="nb-signoff">สถานะที่พูดได้ตรง ๆ</h2>
           <p className="nb-lede">หน้านี้เป็นตัวอย่างแนวคิดบริการ ยังไม่มีแบบฟอร์มรับงานและไม่เก็บข้อมูลลูกค้า</p>
           <div className="readiness-note nb-stamp">
