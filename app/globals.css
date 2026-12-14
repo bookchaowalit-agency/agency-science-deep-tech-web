@@ -329,17 +329,10 @@ a { color: inherit; }
 }
 
 /* Identity round 2 (2026-12-11): warm notebook paper with a dot grid (the square grid read like the technology
-   blueprint), its own mark (a flask inside an orbit), nav as taped page tabs, a label-tape button, the problem
+   blueprint), nav as taped page tabs, a label-tape button, the problem
    heading swiped with a lime highlighter, and a larger notebook sketch (orbit model, molecule, flask and a plot
-   that turns into unknowns) as Fig. 1. Replaces the shared number box, nav, button and heading style. */
+   that turns into unknowns) as Fig. 1. Replaces the shared nav, button and heading style. */
 .nb-shell { background-image: radial-gradient(circle, color-mix(in srgb, var(--line) 85%, var(--bg)) 1.3px, transparent 1.6px); background-size: 22px 22px; }
-.site-mark { display: inline-flex; flex: none; }
-.site-mark svg { display: block; width: 48px; height: 48px; }
-.site-mark-sm svg { width: 28px; height: 28px; }
-.mk-flask { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
-.mk-liquid { fill: var(--accent); }
-.mk-orbit { fill: none; stroke: var(--ink); stroke-width: 1.4; }
-.mk-electron { fill: var(--ink); }
 
 .nb-shell .nb-header .brand strong { font-family: var(--serif); font-size: 19px; font-weight: 700; }
 .nb-tabs { gap: 10px !important; }
@@ -348,6 +341,7 @@ a { color: inherit; }
 .nb-shell .nb-tabs a::before { position: absolute; top: -8px; left: 50%; width: 34px; height: 12px; background: color-mix(in srgb, var(--accent) 60%, transparent); content: ''; transform: translateX(-50%) rotate(-4deg); }
 .nb-shell .nb-tabs a span { color: var(--muted); font-family: var(--mono); font-size: 12px; }
 .nb-shell .nb-tabs a:hover { color: var(--ink); background: color-mix(in srgb, var(--accent) 45%, var(--bg)); }
+.nb-shell .nb-tabs a:hover span { color: var(--ink); } /* muted is under 4.5:1 on the lime hover */
 
 /* Button: a strip of dark label tape with a lime tape corner. */
 .nb-shell .primary-link { position: relative; gap: 14px; min-height: 50px; padding: 0 22px; color: var(--inverse-ink); background: var(--inverse); border: 0; border-radius: 3px; font-size: 15px; font-weight: 700; text-decoration: none; transform: rotate(-.8deg); }

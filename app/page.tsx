@@ -8,7 +8,6 @@ import { site } from '@/lib/site';
 import { serviceFlow } from '@/lib/service-flow';
 import { FlowDiagram } from '@bookchaowalit/ui-flow-diagram';
 import '@bookchaowalit/ui-flow-diagram/styles.css';
-import { SiteMark } from '@/components/site-mark';
 import { LabSketch } from '@/components/lab-sketch';
 
 // Lab notebook page: grid paper, a margin column with entry numbers, and the copy written as notebook entries
@@ -34,7 +33,7 @@ export default function HomePage() {
     <div className={`site-shell nb-shell archetype-${site.design.archetype}`} data-site={site.slug}>
       <header className="site-header nb-header">
         <a className="brand" href="#top">
-          <SiteMark />
+          <span className="brand-mark" aria-hidden="true">{String(site.number).padStart(2, '0')}</span>
           <span><strong>{site.name}</strong><small>{site.thaiName}</small></span>
         </a>
         <nav aria-label="เมนูหลัก" className="nb-tabs"><a href="#offer"><span aria-hidden="true">p.02</span>ขอบเขต</a><a href="#readiness"><span aria-hidden="true">p.06</span>ความพร้อม</a><Link href={servicePath}><span aria-hidden="true">→</span>บริการ</Link></nav>
@@ -109,7 +108,7 @@ export default function HomePage() {
           </div>
         </Entry>
 
-        <footer className="site-footer nb-footer"><span className="nb-footer-name"><SiteMark className="site-mark-sm" />SE / {site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
+        <footer className="site-footer nb-footer"><span className="nb-footer-name">SE / {site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
       </main>
     </div>
   );

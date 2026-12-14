@@ -11,10 +11,9 @@
 
 ## Identity (round 2, 2026-12-11)
 
-Home page only: own mark, header, nav, button, heading style and hero drawing. Palette and fonts are unchanged; the service pages keep the shared number mark.
+Home page only: header, nav, button, heading style and hero drawing. Palette and fonts are unchanged; every page keeps the shared number mark.
 
 - **Paper**: the existing `--bg` with a dot grid (the square grid read like the technology blueprint).
-- **Mark**: an Erlenmeyer flask with a lime sample inside an orbit, `components/site-mark.tsx` (home header and footer).
 - **Nav**: taped page tabs (p.02 / p.06 / →), slightly tilted (flat with reduced motion). **Button**: dark label tape with a lime tape corner, in the site's sans font.
 - **Headings**: the problem heading is swiped with a lime highlighter; the other entry headings get a wavy hand-drawn underline.
 - **Hero artifact (Fig. 1)**: `components/lab-sketch.tsx`, larger — orbit model (TECH), a molecule chain (IP), a flask, and a plot whose points with error bars run into a dashed "unknowns" band (MARKET). No data or result is shown.
