@@ -3,20 +3,27 @@ export const site = {
   "slug": "science-deep-tech",
   "name": "Science & Deep Tech",
   "thaiName": "วิทยาศาสตร์และ Deep Tech",
-  "buyer": "Founder, researcher และ technology buyer",
-  "promise": "ลดความเสี่ยงระหว่างงานวิจัย เทคโนโลยี และการใช้งานเชิงพาณิชย์",
-  "problem": "งานวิจัยยังเชื่อมกับ IP, partner, product และตลาดได้ไม่ชัด",
-  "offer": "Technical diligence and commercialization map",
-  "offerDetail": "ประเมินเทคโนโลยีหนึ่งรายการ พร้อมแผน IP, partner, product และ evidence ที่ต้องเพิ่ม",
-  "fit": "หน้าเตรียมไว้สำหรับ technical review ก่อนลงทุน พัฒนา product หรือสร้าง venture",
-  "cta": "ดู commercialization map",
+  "buyer": "ผู้ก่อตั้ง นักวิจัย และผู้ซื้อเทคโนโลยี",
+  "promise": "รู้ว่างานวิจัยพิสูจน์อะไรแล้ว และยังขาดอะไรก่อนออกตลาด",
+  "problem": "มีงานวิจัยแล้ว แต่ยังไม่ชัดเรื่องทรัพย์สินทางปัญญา (IP) พันธมิตร ผลิตภัณฑ์ และตลาด",
+  "offer": "ประเมินเทคโนโลยีและวางแผนออกตลาด",
+  "offerDetail": "ประเมินเทคโนโลยีทีละรายการ พร้อมแผนเรื่อง IP พันธมิตร ผลิตภัณฑ์ และหลักฐานที่ต้องหาเพิ่ม",
+  "fit": "เตรียมไว้สำหรับการตรวจด้านเทคนิค ก่อนลงทุน พัฒนาผลิตภัณฑ์ หรือตั้งกิจการใหม่",
+  "cta": "ดูว่าประเมินอะไรบ้าง",
   "scope": [
     "R&D",
     "Advanced technology",
     "Scientific commercialization",
     "Technical diligence"
   ],
-  "asset": "IP rights · research partnerships · deep-tech ventures",
+  // Thai wording for the pages. `scope` stays ASCII: the social card font has no Thai glyphs.
+  "scopeLabels": [
+    "R&D",
+    "เทคโนโลยีขั้นสูง",
+    "การนำงานวิจัยออกสู่ตลาด",
+    "การตรวจสอบด้านเทคนิค"
+  ],
+  "asset": "สิทธิในทรัพย์สินทางปัญญา ความร่วมมือวิจัย และกิจการเทคโนโลยีขั้นสูง",
   "stage": "P3",
   "status": "target",
   "design": {
@@ -26,8 +33,8 @@ export const site = {
     "motif": "labnote",
     "world": "Lab notebook for commercialization",
     "material": "lab paper / cobalt / signal green",
-    "thesis": "เชื่อม technical evidence กับ IP, partner, product และตลาดโดยไม่ข้ามขั้น",
-    "artifactCaption": "A research-to-market trace with its unknowns still visible.",
+    "thesis": "เชื่อมหลักฐานทางเทคนิคกับ IP พันธมิตร ผลิตภัณฑ์ และตลาด ทีละขั้น",
+    "artifactCaption": "เส้นทางจากงานวิจัยสู่ตลาด ที่ยังบอกว่าอะไรไม่รู้",
     "colors": {
       "bg": "#edf5f4",
       "ink": "#102d40",

@@ -384,3 +384,8 @@ a { color: inherit; }
   .nb-shell .nb-tabs a { padding: 0 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .nb-shell .nb-tabs a, .nb-shell .primary-link { transform: none; } }
+
+/* Short lists the home page shows inside its statement rows. */
+.plain-list { margin: 0; padding-left: 1.2em; }
+.plain-list li { line-height: 1.75; overflow-wrap: anywhere; }
+.nb-shell .nb-note.plain-list { padding-left: 2.4em; }

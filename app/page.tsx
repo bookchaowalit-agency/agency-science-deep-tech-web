@@ -27,7 +27,6 @@ export default function HomePage() {
   // Widened so the same page compiles for every vertical, whatever its status literal.
   const locked = (site.status as AgencyStatus) === 'locked';
   const servicePath = `/services/${pseoService.slug}`;
-  const apparatus = site.asset.split(' · ');
 
   return (
     <div className={`site-shell nb-shell archetype-${site.design.archetype}`} data-site={site.slug}>
@@ -40,9 +39,9 @@ export default function HomePage() {
       </header>
 
       <main id="main-content" className="nb-page">
-        <dl className="nb-pagehead" aria-label="ขอบเขตของ vertical">
+        <dl className="nb-pagehead" aria-label="สรุปบริการ">
           <div><dt>สำหรับใคร</dt><dd>{site.buyer}</dd></div>
-          <div><dt>เริ่มจาก</dt><dd>{site.offer}</dd></div>
+          <div><dt>บริการแรก</dt><dd>{site.offer}</dd></div>
           <div><dt>สถานะ</dt><dd>{readiness.label}</dd></div>
         </dl>
 
@@ -58,47 +57,48 @@ export default function HomePage() {
               </div>
               {/* No portfolio link here: the sign-off entry below holds the page's one link to it (pSEO plan). */}
               {locked ? <p className="locked-note">{site.fit}</p> : null}
-              <Link className="pseo-home-link" href={servicePath}>ดู service page <span aria-hidden="true">↗</span></Link>
+              <Link className="pseo-home-link" href={servicePath}>ดูรายละเอียดบริการ <span aria-hidden="true">↗</span></Link>
             </div>
             <figure className="nb-figure">
               <span className="nb-tape" aria-hidden="true" />
               <LabSketch />
-              <figcaption><span aria-hidden="true">Fig. 1 — </span><span lang="en">{site.design.artifactCaption}</span></figcaption>
+              <figcaption><span aria-hidden="true">Fig. 1 — </span><span>{site.design.artifactCaption}</span></figcaption>
             </figure>
           </div>
         </section>
 
         <Entry no="01"labelledBy="nb-hypothesis">
-          <h2 id="nb-hypothesis" className="nb-highlight"><span>โจทย์ที่ต้องทำให้เห็นชัด</span></h2>
+          <h2 id="nb-hypothesis" className="nb-highlight"><span>ปัญหาที่อยากช่วยแก้</span></h2>
           <p className="nb-handwriting">{site.problem}</p>
         </Entry>
 
         <Entry no="02"id="offer" labelledBy="nb-method">
           <h2 id="nb-method">{site.offer}</h2>
           <p className="nb-lede">{site.offerDetail}</p>
-          <h3 className="nb-subhead">ขอบเขตตั้งต้น</h3>
+          <p className="nb-lede">{site.fit}</p>
+          <h3 className="nb-subhead">ขอบเขตที่วางแผนไว้</h3>
           <ol className="nb-steps">
-            {site.scope.map((item, index) => <li key={item}><span aria-hidden="true">Step {index + 1}</span><strong><LangText text={item} /></strong></li>)}
+            {site.scopeLabels.map((item, index) => <li key={item}><span aria-hidden="true">Step {index + 1}</span><strong><LangText text={item} /></strong></li>)}
           </ol>
         </Entry>
 
         <Entry no="03"labelledBy="nb-apparatus" className="nb-compact">
-          <h2 id="nb-apparatus">สิ่งที่ต้อง build</h2>
-          <ul className="nb-apparatus">{apparatus.map((item) => <li key={item}><LangText text={item} /></li>)}</ul>
+          <h2 id="nb-apparatus">สิ่งที่จะได้</h2>
+          <ul className="nb-apparatus">{pseoService.deliverables.map((item) => <li key={item}><LangText text={item} /></li>)}</ul>
         </Entry>
 
         <Entry no="04"labelledBy="nb-notes" className="nb-compact">
-          <h2 id="nb-notes">fit ตอนนี้</h2>
-          <p className="nb-note">{site.fit}</p>
+          <h2 id="nb-notes">สิ่งที่เรายังไม่อ้าง</h2>
+          <ul className="plain-list nb-note">{pseoService.evidence.map((item) => <li key={item}>{item}</li>)}</ul>
         </Entry>
 
         <Entry no="05"id="flow" labelledBy="flow-title" className="nb-flow">
-          <h2 id="flow-title">ขั้นตอนทำงาน</h2>
+          <h2 id="flow-title">เริ่มอย่างไร</h2>
           <FlowDiagram spec={serviceFlow} ariaLabel={`${site.offer}: ${pseoService.workflow.join(' → ')}`} />
         </Entry>
 
         <Entry no="06"id="readiness" labelledBy="nb-signoff" className="nb-signoff">
-          <h2 id="nb-signoff">สถานะที่พูดได้ตรง ๆ</h2>
+          <h2 id="nb-signoff">ตอนนี้อยู่ขั้นไหน</h2>
           <p className="nb-lede">หน้านี้เป็นตัวอย่างแนวคิดบริการ ยังไม่มีแบบฟอร์มรับงานและไม่เก็บข้อมูลลูกค้า</p>
           <div className="readiness-note nb-stamp">
             <strong>{readiness.label}</strong>
@@ -108,7 +108,7 @@ export default function HomePage() {
           </div>
         </Entry>
 
-        <footer className="site-footer nb-footer"><span className="nb-footer-name">SE / {site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
+        <footer className="site-footer nb-footer"><span className="nb-footer-name">{site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
       </main>
     </div>
   );

@@ -20,7 +20,7 @@ Home page only: header, nav, button, heading style and hero drawing. Palette and
 
 ## Signature artifact
 
-A research-to-market trace with its unknowns still visible.
+เส้นทางจากงานวิจัยสู่ตลาด ที่ยังบอกว่าอะไรไม่รู้
 
 Artifact ใช้ geometry ที่อธิบายภาษาของ vertical นี้และทำหน้าที่เป็น evidence loom: buyer → problem → offer → readiness
 
@@ -33,8 +33,8 @@ Artifact ใช้ geometry ที่อธิบายภาษาของ ver
 - ENTRY 00 (`#top`): promise (h1), thesis, CTA, ลิงก์ service page และ artifact เป็นรูปที่แปะเทปไว้ (Fig. 1 + caption)
 - ENTRY 01: problem เขียนเป็นตัว serif ใหญ่บนเส้นบรรทัดจุด
 - ENTRY 02 (`#offer`): offer, offerDetail และ scope เป็นรายการ Step 1–4
-- ENTRY 03: asset แยกเป็นป้าย A1–A3
-- ENTRY 04: fit เป็นโน้ตแปะสีเขียวอ่อน
+- ENTRY 03: สิ่งที่จะได้ แยกเป็นป้าย A1–A4
+- ENTRY 04: สิ่งที่เรายังไม่อ้าง เป็นโน้ตแปะสีเขียวอ่อน
 - ENTRY 05 (`#flow`): FlowDiagram; ความสูงตามความกว้างของกล่อง (container query) เพราะ diagram เรียงเป็นแนวตั้งเมื่อกล่องแคบกว่า 600px
 - ENTRY 06 (`#readiness`): readiness เป็นกล่องลงนามท้ายหน้า มีลิงก์ portfolio หนึ่งลิงก์
 - จอแคบ: คอลัมน์ขอบกลายเป็นแถวป้าย ENTRY เหนือเนื้อหา เส้นขอบเขียวย้ายไปด้านซ้ายของแต่ละ entry

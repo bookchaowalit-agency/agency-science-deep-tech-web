@@ -21,30 +21,30 @@ export type PseoService = Readonly<{
 export const pseoService: PseoService = {
   "kind": "service",
   "slug": "deep-tech-commercialization-map",
-  "name": "Technical diligence and commercialization map",
-  "title": "Deep-Tech Commercialization Map สำหรับเทคโนโลยีที่ต้องพิสูจน์ตลาด",
-  "description": "ประเมินเทคโนโลยีหนึ่งรายการ พร้อมแผน IP, partner, product และ evidence ที่ต้องเพิ่ม",
-  "intent": "ต้องการเชื่อมงานวิจัยกับ IP, product, partner และตลาดโดยแยกสิ่งที่พิสูจน์แล้วออกจากสมมติฐาน",
-  "buyer": "Founder, researcher และ technology buyer",
-  "context": "เริ่มจาก technical review และ commercialization map ก่อนลงทุนหรือสร้าง venture ไม่ใช่การรับรองผลวิจัย",
+  "name": "ประเมินเทคโนโลยีและวางแผนออกตลาด",
+  "title": "ประเมินเทคโนโลยีและวางแผนออกตลาด สำหรับงานวิจัย",
+  "description": "ประเมินเทคโนโลยีทีละรายการ พร้อมแผนเรื่อง IP พันธมิตร ผลิตภัณฑ์ และหลักฐานที่ต้องหาเพิ่ม",
+  "intent": "อยากเชื่อมงานวิจัยกับ IP ผลิตภัณฑ์ พันธมิตร และตลาด โดยแยกสิ่งที่พิสูจน์แล้วออกจากข้อสันนิษฐาน",
+  "buyer": "ผู้ก่อตั้ง นักวิจัย และผู้ซื้อเทคโนโลยี",
+  "context": "เริ่มจากตรวจด้านเทคนิคและทำแผนออกตลาด ก่อนลงทุนหรือตั้งกิจการ ไม่ใช่การรับรองผลวิจัย",
   "workflow": [
-    "กำหนด technology claim และ intended use",
-    "ตรวจ evidence, maturity, dependency และ IP question",
-    "ทำ partner, product และ market hypothesis map",
-    "จัดลำดับ experiment และ evidence ที่ต้องเพิ่ม"
+    "กำหนดว่าเทคโนโลยีอ้างว่าทำอะไรได้ และจะใช้กับอะไร",
+    "ตรวจหลักฐาน ความพร้อม สิ่งที่ต้องพึ่งพา และคำถามเรื่อง IP",
+    "วางสมมติฐานเรื่องพันธมิตร ผลิตภัณฑ์ และตลาด",
+    "จัดลำดับการทดลองและหลักฐานที่ต้องหาเพิ่ม"
   ],
   "deliverables": [
-    "technical claim/evidence register",
-    "IP และ dependency question map",
-    "partner/product hypothesis map",
-    "commercialization next-step plan"
+    "ทะเบียนข้ออ้างทางเทคนิคกับหลักฐาน",
+    "รายการคำถามเรื่อง IP และสิ่งที่ต้องพึ่งพา",
+    "สมมติฐานเรื่องพันธมิตรและผลิตภัณฑ์",
+    "แผนขั้นถัดไปสู่ตลาด"
   ],
   "evidence": [
-    "ไม่อ้าง scientific validation, patent ownership หรือ market traction โดยไม่มีหลักฐาน",
-    "ไม่เก็บ confidential research หรือ unpublished IP ใน public repo",
+    "ไม่อ้างการรับรองทางวิทยาศาสตร์ ความเป็นเจ้าของสิทธิบัตร หรือการตอบรับจากตลาดโดยไม่มีหลักฐาน",
+    "ไม่เก็บงานวิจัยลับหรือ IP ที่ยังไม่เผยแพร่ไว้บนเว็บหรือคลังโค้ดสาธารณะ",
     "การรับรองทางเทคนิคและกฎหมายทรัพย์สินทางปัญญาต้องใช้ผู้เชี่ยวชาญที่เหมาะสม"
   ],
-  "readiness": "ต้องมี science/technology lead, evidence owner, IP boundary และ research reviewer ก่อนเปิด inquiry",
+  "readiness": "จะเริ่มรับงานเมื่อมีผู้นำด้านวิทยาศาสตร์และเทคโนโลยี ผู้ดูแลหลักฐาน ขอบเขตเรื่อง IP และผู้ตรวจงานวิจัย",
   "agencySlug": "science-deep-tech",
   "agencyName": "Science & Deep Tech",
   "agencyThaiName": "วิทยาศาสตร์และ Deep Tech",

@@ -3,7 +3,7 @@ import { pseoService } from '@/lib/pseo';
 import { FlaskConical, Lightbulb, Microscope, TestTubes } from '@lucide/icons';
 
 // The service workflow as a moving diagram. The captions are the pSEO workflow steps, so both pages stay in sync.
-const names = ['Claim', 'Evidence', 'Hypotheses', 'Experiments'];
+const names = ['ข้ออ้าง', 'หลักฐาน', 'สมมติฐาน', 'การทดลอง'];
 // Lucide icons (ISC), one per step
 const icons = [Lightbulb, Microscope, FlaskConical, TestTubes];
 
