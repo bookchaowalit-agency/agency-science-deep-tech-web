@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { pseoService } from '@/lib/pseo';
 import { LangText } from '@/components/lang-text';
 import SiteLinks, { portfolioHref } from '@/components/site-links';
@@ -7,42 +8,18 @@ import { site } from '@/lib/site';
 import { serviceFlow } from '@/lib/service-flow';
 import { FlowDiagram } from '@bookchaowalit/ui-flow-diagram';
 import '@bookchaowalit/ui-flow-diagram/styles.css';
+import { LabSketch } from '@/components/lab-sketch';
 
-function Artifact() {
-  const labels = site.scope.slice(0, 4);
+// Lab notebook page: grid paper, a margin column with entry numbers, and the copy written as notebook entries
+// (promise, problem, offer/scope, asset, fit, workflow, readiness). The margin carries numbers only.
 
-  switch (site.design.motif as string) {
-    case 'editorial':
-      return <div className="artifact artifact-editorial" aria-hidden="true"><span>NO. {String(site.number).padStart(2, '0')} / role scorecard</span><strong>Role scorecard</strong><ol className="editorial-rows"><li>ผลลัพธ์ที่ role ต้องส่ง</li><li>หลักฐานที่ใช้ตัดสินแต่ละข้อ</li><li>ผู้ตัดสินใจและจุดส่งต่อ</li></ol><i /><em>fit / proof / handoff</em></div>;
-    case 'terminal':
-      return <div className="artifact artifact-terminal" aria-hidden="true"><div className="terminal-top">READINESS_CONSOLE</div>{labels.map((label, index) => <div className="terminal-row" key={label}><span>{String(index + 1).padStart(2, '0')}</span><strong>{label}</strong><i /></div>)}<small>status: inspectable</small></div>;
-    case 'blueprint':
-      return <div className="artifact artifact-blueprint" aria-hidden="true"><span className="blueprint-axis blueprint-axis-x" /><span className="blueprint-axis blueprint-axis-y" /><span className="blueprint-node node-a" /><span className="blueprint-node node-b" /><span className="blueprint-node node-c" /><span className="blueprint-label label-a">ฐานเดิม</span><span className="blueprint-label label-b">ต้นแบบ</span><span className="blueprint-label label-c">ตรวจรับ</span><strong>ONE WORKFLOW</strong><small>baseline → prototype → acceptance</small></div>;
-    case 'boardpaper':
-      return <div className="artifact artifact-boardpaper" aria-hidden="true"><div className="boardpaper-head"><strong>CONTROL REGISTER</strong><span>REV / 01</span></div>{labels.map((label, index) => <div className="boardpaper-row" key={label}><span>0{index + 1}</span><strong>{label}</strong><i>owner / evidence</i></div>)}</div>;
-    case 'dealroom':
-      return <div className="artifact artifact-dealroom" aria-hidden="true"><div className="dealroom-ticker"><strong>FACT</strong><span>ASSUMPTION</span><em>GAP</em></div><div className="dealroom-bars"><i><b>ข้อเท็จจริง</b></i><i><b>สมมติฐาน</b></i><i><b>ช่องว่าง</b></i></div><small>DILIGENCE / TRACEABLE</small></div>;
-    case 'fieldmanual':
-      return <div className="artifact artifact-fieldmanual" aria-hidden="true"><div className="fieldmanual-stamp">FIELD<br />CHECK</div><div className="fieldmanual-route"><i /><i /><i /><i /></div><strong>ASSET / RISK / ACCEPTANCE</strong><small>HANDOFF MAP — REV A</small></div>;
-    case 'labnote':
-      return <div className="artifact artifact-labnote" aria-hidden="true"><span className="lab-orbit orbit-one" /><span className="lab-orbit orbit-two" /><span className="lab-node lab-node-a" /><span className="lab-node lab-node-b" /><span className="lab-node lab-node-c" /><strong>TECH → IP → MARKET</strong><small>unknowns remain visible</small></div>;
-    case 'chambers':
-      return <div className="artifact artifact-chambers" aria-hidden="true"><div className="chambers-seal">ก</div><div className="chambers-rule" /><strong>สิทธิ / หน้าที่ / ผู้รับผิดชอบ</strong><em>RIGHT / DUTY / OWNER</em><small>CAPABILITY FOLIO / FUTURE</small></div>;
-    case 'capitalledger':
-      return <div className="artifact artifact-capitalledger" aria-hidden="true"><div className="ledger-head"><strong>CAPITAL LEDGER</strong><span>THESIS</span></div>{labels.slice(0, 3).map((label, index) => <div className="ledger-row" key={label}><span>0{index + 1}</span><strong>{label}</strong><i /></div>)}<small>risk / governance / operations</small></div>;
-    case 'clinical':
-      return <div className="artifact artifact-clinical" aria-hidden="true"><div className="clinical-pulse"><i /><i /><i /><i /><i /></div><strong>SAFETY FIRST / EVIDENCE NEXT</strong><small>qualified review boundary</small></div>;
-    case 'architectural':
-      return <div className="artifact artifact-architectural" aria-hidden="true"><div className="plan-room room-one">DATA</div><div className="plan-room room-two">ASSET</div><div className="plan-room room-three">OPS</div><div className="plan-door" /><strong>PROPERTY OPERATING PLAN</strong></div>;
-    case 'solarfield':
-      return <div className="artifact artifact-solarfield" aria-hidden="true"><div className="solar-sun" /><span className="solar-orbit solar-orbit-one" /><span className="solar-orbit solar-orbit-two" /><strong>PROJECT / PERMIT / GRID</strong><small>OPERATING RISK VISIBLE</small></div>;
-    case 'missionbrief':
-      return <div className="artifact artifact-missionbrief" aria-hidden="true"><div className="mission-stamp">MISSION<br />ASSURANCE</div><div className="mission-grid"><i /><i /><i /><i /><i /><i /></div><strong>AUTHORIZATION BOUNDARY</strong></div>;
-    case 'riskmatrix':
-      return <div className="artifact artifact-riskmatrix" aria-hidden="true"><div className="risk-cells">{Array.from({ length: 9 }, (_, index) => <i key={index} />)}</div><strong>EXPOSURE / CAPITAL / TRANSFER</strong><small>DATA BEFORE STRUCTURE</small></div>;
-    default:
-      return null;
-  }
+function Entry({ no, id, labelledBy, className = '', children }: { no: string; id?: string; labelledBy?: string; className?: string; children: ReactNode }) {
+  return (
+    <section id={id} className={`nb-entry ${className}`} aria-labelledby={labelledBy}>
+      <p className="nb-margin" aria-hidden="true"><span>ENTRY {no}</span></p>
+      <div className="nb-body">{children}</div>
+    </section>
+  );
 }
 
 export default function HomePage() {
@@ -52,69 +29,86 @@ export default function HomePage() {
   const servicePath = `/services/${pseoService.slug}`;
 
   return (
-    <div className={`site-shell archetype-${site.design.archetype}`} data-site={site.slug}>
-      <header className="site-header">
+    <div className={`site-shell nb-shell archetype-${site.design.archetype}`} data-site={site.slug}>
+      <header className="site-header nb-header">
         <a className="brand" href="#top">
           <span className="brand-mark" aria-hidden="true">{String(site.number).padStart(2, '0')}</span>
           <span><strong>{site.name}</strong><small>{site.thaiName}</small></span>
         </a>
-        <nav aria-label="เมนูหลัก"><a href="#offer">ขอบเขต</a><a href="#readiness">ความพร้อม</a><Link href={servicePath}>บริการ</Link></nav>
+        <nav aria-label="เมนูหลัก" className="nb-tabs"><a href="#offer"><span aria-hidden="true">p.02</span>ขอบเขต</a><a href="#readiness"><span aria-hidden="true">p.06</span>ความพร้อม</a><Link href={servicePath}><span aria-hidden="true">→</span>บริการ</Link></nav>
       </header>
 
-      <main id="main-content" className="site-main">
-        <section id="top" className="hero">
-          <div className="hero-copy">
-            <h1><LangText text={site.promise} /></h1>
-            <p className="hero-thesis"><LangText text={site.design.thesis} /></p>
-            <div className="hero-actions">
-              <a className="primary-link" href="#offer">{site.cta}<span className="link-mark" aria-hidden="true" /></a>
-              {locked ? <span className="status-badge">ยังไม่เปิดรับงาน</span> : null}
+      <main id="main-content" className="nb-page">
+        <dl className="nb-pagehead" aria-label="สรุปบริการ">
+          <div><dt>สำหรับใคร</dt><dd>{site.buyer}</dd></div>
+          <div><dt>บริการแรก</dt><dd>{site.offer}</dd></div>
+          <div><dt>สถานะ</dt><dd>{readiness.label}</dd></div>
+        </dl>
+
+        <section id="top" className="nb-entry nb-objective" aria-labelledby="nb-title">
+          <p className="nb-margin" aria-hidden="true"><span>ENTRY 00</span></p>
+          <div className="nb-body nb-objective-body">
+            <div className="nb-objective-copy">
+              <h1 id="nb-title"><LangText text={site.promise} /></h1>
+              <p className="nb-thesis"><LangText text={site.design.thesis} /></p>
+              <div className="hero-actions">
+                <a className="primary-link" href="#offer">{site.cta}<span className="link-mark" aria-hidden="true" /></a>
+                {locked ? <span className="status-badge">ยังไม่เปิดรับงาน</span> : null}
+              </div>
+              {/* No portfolio link here: the sign-off entry below holds the page's one link to it (pSEO plan). */}
+              {locked ? <p className="locked-note">{site.fit}</p> : null}
+              <Link className="pseo-home-link" href={servicePath}>ดูรายละเอียดบริการ <span aria-hidden="true">↗</span></Link>
             </div>
-            {/* No portfolio link here: the readiness note below holds the page's one link to it (pSEO plan). */}
-            {locked ? <p className="locked-note">{site.fit}</p> : null}
-            <Link className="pseo-home-link" href={servicePath}>ดู service page <span aria-hidden="true">↗</span></Link>
-          </div>
-          <div className="hero-art">
-            <Artifact />
-            <p className="artifact-caption" lang="en">{site.design.artifactCaption}</p>
+            <figure className="nb-figure">
+              <span className="nb-tape" aria-hidden="true" />
+              <LabSketch />
+              <figcaption><span aria-hidden="true">Fig. 1 — </span><span>{site.design.artifactCaption}</span></figcaption>
+            </figure>
           </div>
         </section>
 
-        <section className="signal-row" aria-label="ขอบเขตของ vertical">
-          <div><span>สำหรับใคร</span><strong>{site.buyer}</strong></div>
-          <div><span>เริ่มจาก</span><strong>{site.offer}</strong></div>
-          <div><span>สถานะ</span><strong>{readiness.label}</strong></div>
-        </section>
+        <Entry no="01"labelledBy="nb-hypothesis">
+          <h2 id="nb-hypothesis" className="nb-highlight"><span>ปัญหาที่อยากช่วยแก้</span></h2>
+          <p className="nb-handwriting">{site.problem}</p>
+        </Entry>
 
-        <section className="story-section">
-          <div><h2>โจทย์ที่ต้องทำให้เห็นชัด</h2></div>
-          <p>{site.problem}</p>
-        </section>
+        <Entry no="02"id="offer" labelledBy="nb-method">
+          <h2 id="nb-method">{site.offer}</h2>
+          <p className="nb-lede">{site.offerDetail}</p>
+          <p className="nb-lede">{site.fit}</p>
+          <h3 className="nb-subhead">ขอบเขตที่วางแผนไว้</h3>
+          <ol className="nb-steps">
+            {site.scopeLabels.map((item, index) => <li key={item}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><strong><LangText text={item} /></strong></li>)}
+          </ol>
+        </Entry>
 
-        <section id="offer" className="offer-section">
-          <div className="offer-intro"><h2>{site.offer}</h2><p>{site.offerDetail}</p></div>
-          <div className="offer-register">
-            <div className="register-row"><span>ขอบเขตตั้งต้น</span><div className="scope-list">{site.scope.map((item) => <strong key={item}><LangText text={item} /></strong>)}</div></div>
-            <div className="register-row"><span>สิ่งที่ต้อง build</span><p>{site.asset}</p></div>
-            <div className="register-row"><span>fit ตอนนี้</span><p>{site.fit}</p></div>
-          </div>
-        </section>
+        <Entry no="03"labelledBy="nb-apparatus" className="nb-compact">
+          <h2 id="nb-apparatus">สิ่งที่จะได้</h2>
+          <ul className="nb-apparatus">{pseoService.deliverables.map((item) => <li key={item}><span><LangText text={item} /></span></li>)}</ul>
+        </Entry>
 
-        <section id="flow" className="flow-section" aria-labelledby="flow-title">
+        <Entry no="04"labelledBy="nb-notes" className="nb-compact">
+          <h2 id="nb-notes">สิ่งที่เรายังไม่อ้าง</h2>
+          <ul className="plain-list nb-note">{pseoService.evidence.map((item) => <li key={item}>{item}</li>)}</ul>
+        </Entry>
 
-          <h2 id="flow-title">ขั้นตอนทำงาน</h2>
-
+        <Entry no="05"id="flow" labelledBy="flow-title" className="nb-flow">
+          <h2 id="flow-title">เริ่มอย่างไร</h2>
           <FlowDiagram spec={serviceFlow} ariaLabel={`${site.offer}: ${pseoService.workflow.join(' → ')}`} />
+        </Entry>
 
-        </section>
+        <Entry no="06"id="readiness" labelledBy="nb-signoff" className="nb-signoff">
+          <h2 id="nb-signoff">ตอนนี้อยู่ขั้นไหน</h2>
+          <p className="nb-lede">หน้านี้เป็นตัวอย่างแนวคิดบริการ ยังไม่มีแบบฟอร์มรับงานและไม่เก็บข้อมูลลูกค้า</p>
+          <div className="readiness-note nb-stamp">
+            <strong>{readiness.label}</strong>
+            <p>{readiness.note}</p>
+            {/* No inquiry call to action until the readiness gate opens intake (AGENTS.md); point to the portfolio instead. */}
+            <a className="readiness-link" href={portfolioHref}>ดูทั้ง 14 กลุ่มงาน <span aria-hidden="true">↗</span></a>
+          </div>
+        </Entry>
 
-
-        <section id="readiness" className="readiness-section">
-          <div><h2>สถานะที่พูดได้ตรง ๆ</h2><p>หน้านี้เป็นตัวอย่างแนวคิดบริการ ยังไม่มีแบบฟอร์มรับงานและไม่เก็บข้อมูลลูกค้า</p></div>
-          <div className="readiness-note"><strong>{readiness.label}</strong><p>{readiness.note}</p>{/* No inquiry call to action until the readiness gate opens intake (AGENTS.md); point to the portfolio instead. */}<a className="readiness-link" href={portfolioHref}>ดูทั้ง 14 กลุ่มงาน <span aria-hidden="true">↗</span></a></div>
-        </section>
-
-        <footer className="site-footer"><span>SE / {site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
+        <footer className="site-footer nb-footer"><span className="nb-footer-name">{site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
       </main>
     </div>
   );
