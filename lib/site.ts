@@ -34,7 +34,7 @@ export const site = {
     "world": "Lab notebook for commercialization",
     "material": "lab paper / cobalt / signal green",
     "thesis": "เชื่อมหลักฐานทางเทคนิคกับ IP พันธมิตร ผลิตภัณฑ์ และตลาด ทีละขั้น",
-    "artifactCaption": "เส้นทางจากงานวิจัยสู่ตลาด ที่ยังบอกว่าอะไรไม่รู้",
+    "artifactCaption": "เส้นทางจากงานวิจัยสู่ตลาด ที่ยังบอกว่าอะไรไม่รู้ (ภาพวาดประกอบ ไม่ใช่ผลทดลองจริง)",
     "colors": {
       "bg": "#edf5f4",
       "ink": "#102d40",

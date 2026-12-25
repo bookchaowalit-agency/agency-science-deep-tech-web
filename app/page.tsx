@@ -78,13 +78,13 @@ export default function HomePage() {
           <p className="nb-lede">{site.fit}</p>
           <h3 className="nb-subhead">ขอบเขตที่วางแผนไว้</h3>
           <ol className="nb-steps">
-            {site.scopeLabels.map((item, index) => <li key={item}><span aria-hidden="true">Step {index + 1}</span><strong><LangText text={item} /></strong></li>)}
+            {site.scopeLabels.map((item, index) => <li key={item}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><strong><LangText text={item} /></strong></li>)}
           </ol>
         </Entry>
 
         <Entry no="03"labelledBy="nb-apparatus" className="nb-compact">
           <h2 id="nb-apparatus">สิ่งที่จะได้</h2>
-          <ul className="nb-apparatus">{pseoService.deliverables.map((item) => <li key={item}><LangText text={item} /></li>)}</ul>
+          <ul className="nb-apparatus">{pseoService.deliverables.map((item) => <li key={item}><span><LangText text={item} /></span></li>)}</ul>
         </Entry>
 
         <Entry no="04"labelledBy="nb-notes" className="nb-compact">
