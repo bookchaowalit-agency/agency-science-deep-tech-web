@@ -8,11 +8,36 @@
 
 หน้าแรกเริ่มด้วย promise ที่อธิบายการตัดสินใจที่ช่วยได้ ต่อด้วย thesis, working artifact, buyer/offer/status signal และ CTA ไปยัง scope ที่มีจริง
 
+
+## Identity (round 2, 2026-12-11)
+
+Home page only: header, nav, button, heading style and hero drawing. Palette and fonts are unchanged; every page keeps the shared number mark.
+
+- **Paper**: the existing `--bg` with a dot grid (the square grid read like the technology blueprint).
+- **Nav**: taped page tabs (p.02 / p.06 / →), slightly tilted (flat with reduced motion). **Button**: dark label tape with a lime tape corner, in the site's sans font.
+- **Headings**: the problem heading is swiped with a lime highlighter; the other entry headings get a wavy hand-drawn underline.
+- **Hero artifact (Fig. 1)**: `components/lab-sketch.tsx`, larger — orbit model (TECH), a molecule chain (IP), a flask, and a plot whose points with error bars run into a dashed "unknowns" band (MARKET). No data or result is shown.
+
 ## Signature artifact
 
 A research-to-market trace with its unknowns still visible.
 
 Artifact ใช้ geometry ที่อธิบายภาษาของ vertical นี้และทำหน้าที่เป็น evidence loom: buyer → problem → offer → readiness
+
+## Page structure
+
+หน้าแรกเป็นหน้าสมุดบันทึกแล็บ (lab notebook): พื้นกระดาษกราฟ มีคอลัมน์ขอบซ้ายที่มีเส้นขอบสีเขียวและเลข ENTRY ทุกส่วนเขียนเป็น entry ต่อกันลงมา (`app/page.tsx`, CSS `.nb-*` ใน `app/globals.css`)
+
+- หัวหน้า (page head): buyer / offer / สถานะ เป็นช่องฟอร์มขีดเส้นใต้ แทนแถว signal 3 ช่อง
+- คอลัมน์ขอบแสดงแค่เลข ENTRY ไม่มีชื่อส่วนเพิ่ม
+- ENTRY 00 (`#top`): promise (h1), thesis, CTA, ลิงก์ service page และ artifact เป็นรูปที่แปะเทปไว้ (Fig. 1 + caption)
+- ENTRY 01: problem เขียนเป็นตัว serif ใหญ่บนเส้นบรรทัดจุด
+- ENTRY 02 (`#offer`): offer, offerDetail และ scope เป็นรายการไม่มีเลขลำดับ (ลำดับงานจริงอยู่ที่ ENTRY 05)
+- ENTRY 03: asset แยกเป็นป้าย A1–A3
+- ENTRY 04: fit เป็นโน้ตแปะสีเขียวอ่อน
+- ENTRY 05 (`#flow`): FlowDiagram; ความสูงตามความกว้างของกล่อง (container query) เพราะ diagram เรียงเป็นแนวตั้งเมื่อกล่องแคบกว่า 600px
+- ENTRY 06 (`#readiness`): readiness เป็นกล่องลงนามท้ายหน้า มีลิงก์ portfolio หนึ่งลิงก์
+- จอแคบ: คอลัมน์ขอบกลายเป็นแถวป้าย ENTRY เหนือเนื้อหา เส้นขอบเขียวย้ายไปด้านซ้ายของแต่ละ entry
 
 ## Boundaries
 
