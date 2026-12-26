@@ -77,9 +77,10 @@ export default function HomePage() {
           <h2 id="nb-method">{site.offer}</h2>
           <p className="nb-lede">{site.offerDetail}</p>
           <h3 className="nb-subhead">ขอบเขตตั้งต้น</h3>
-          <ol className="nb-steps">
-            {site.scope.map((item, index) => <li key={item}><span aria-hidden="true">Step {index + 1}</span><strong><LangText text={item} /></strong></li>)}
-          </ol>
+          {/* Scope areas, not a sequence: the only ordered steps on this page are the workflow in entry 05. */}
+          <ul className="nb-scope">
+            {site.scope.map((item) => <li key={item}><strong><LangText text={item} /></strong></li>)}
+          </ul>
         </Entry>
 
         <Entry no="03"labelledBy="nb-apparatus" className="nb-compact">
