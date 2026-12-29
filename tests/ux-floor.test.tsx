@@ -40,7 +40,7 @@ describe('UX floor', () => {
     expect(html).toContain('ดูทั้ง 14 กลุ่มงาน');
     // The readiness note must not invite an email inquiry; the only mailto is the footer feedback link, labelled as such.
     expect(html.match(/href="mailto:/g)).toHaveLength(1);
-    expect(html).toContain('href="mailto:bookchaowalit.work@gmail.com">Site feedback</a>');
+    expect(html).toContain('href="mailto:bookchaowalit.work@gmail.com">แจ้งปัญหาเว็บไซต์</a>');
     expect(html).not.toContain('>Contact</a>');
     if ((site.status as AgencyStatus) === 'locked') expect(html).toContain('ยังไม่เปิดรับงาน');
     else expect(html).not.toContain('ยังไม่เปิดรับงาน');
@@ -84,5 +84,10 @@ describe('UX floor', () => {
     };
     const [hi, lo] = [luminance(ring), luminance(bg)].sort((x, y) => y - x);
     expect((hi + 0.05) / (lo + 0.05)).toBeGreaterThanOrEqual(3);
+  });
+
+  it('keeps the green note clear of the heading above it', () => {
+    const css = readFileSync(join(process.cwd(), 'app', 'globals.css'), 'utf8');
+    expect(css).toMatch(/\.nb-shell \.nb-note\.plain-list \{[^}]*margin-top: 24px/);
   });
 });
