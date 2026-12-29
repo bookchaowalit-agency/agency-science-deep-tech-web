@@ -15,7 +15,7 @@ describe('service page data', () => {
   });
 
   it('has non-empty, duplicate-free workflow, deliverables and evidence lists (they are React keys)', () => {
-    for (const list of [pseoService.workflow, pseoService.deliverables, pseoService.evidence, site.scope]) {
+    for (const list of [pseoService.workflow, pseoService.deliverables, pseoService.evidence, site.scope, site.scopeLabels]) {
       expect(list.length).toBeGreaterThan(0);
       expect(new Set(list).size).toBe(list.length);
       for (const item of list) expect(item.trim()).not.toBe('');
