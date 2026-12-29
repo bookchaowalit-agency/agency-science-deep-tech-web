@@ -85,4 +85,9 @@ describe('UX floor', () => {
     const [hi, lo] = [luminance(ring), luminance(bg)].sort((x, y) => y - x);
     expect((hi + 0.05) / (lo + 0.05)).toBeGreaterThanOrEqual(3);
   });
+
+  it('keeps the green note clear of the heading above it', () => {
+    const css = readFileSync(join(process.cwd(), 'app', 'globals.css'), 'utf8');
+    expect(css).toMatch(/\.nb-shell \.nb-note\.plain-list \{[^}]*margin-top: 24px/);
+  });
 });
