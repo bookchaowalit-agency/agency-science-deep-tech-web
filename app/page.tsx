@@ -77,9 +77,9 @@ export default function HomePage() {
           <p className="nb-lede">{site.offerDetail}</p>
           <p className="nb-lede">{site.fit}</p>
           <h3 className="nb-subhead">ขอบเขตที่วางแผนไว้</h3>
-          <ol className="nb-steps">
-            {site.scopeLabels.map((item, index) => <li key={item}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><strong><LangText text={item} /></strong></li>)}
-          </ol>
+          <ul className="nb-steps nb-areas">
+            {site.scopeLabels.map((item) => <li key={item}><strong><LangText text={item} /></strong></li>)}
+          </ul>
         </Entry>
 
         <Entry no="03"labelledBy="nb-apparatus" className="nb-compact">

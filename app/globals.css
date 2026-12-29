@@ -288,6 +288,8 @@ a { color: inherit; }
 .nb-steps li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px dashed var(--line); }
 .nb-steps li > span { color: var(--muted); font-family: var(--mono); font-size: 13px; }
 .nb-steps strong { font-family: var(--serif); font-size: clamp(19px, 2vw, 24px); font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+/* The scope areas are independent, not steps: no numbers, one column. */
+.nb-steps.nb-areas li { grid-template-columns: minmax(0, 1fr); }
 
 .nb-compact .nb-margin, .nb-compact .nb-body { padding-top: clamp(28px, 3.5vw, 46px); padding-bottom: clamp(30px, 4vw, 52px); }
 .nb-compact h2 { font-size: clamp(24px, 2.4vw, 32px); }
@@ -301,6 +303,9 @@ a { color: inherit; }
    margin column, not the viewport: size the box from the container so the stacked layout keeps its full height. */
 @container (min-width: 600px) { .site-shell .nb-flow .fd-fig { height: 200px; } }
 @container (max-width: 599.98px) { .site-shell .nb-flow .fd-fig { height: 520px; } }
+/* The first frame, drawn before the box is measured, follows the same width, not the viewport's. */
+@container (min-width: 600px) { .site-shell .nb-flow .fd-pre-wide { display: block; } .site-shell .nb-flow .fd-pre-narrow { display: none; } }
+@container (max-width: 599.98px) { .site-shell .nb-flow .fd-pre-wide { display: none; } .site-shell .nb-flow .fd-pre-narrow { display: block; } }
 
 .nb-signoff .nb-body { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-rows: auto 1fr; gap: 18px clamp(24px, 4vw, 56px); align-items: start; }
 .nb-signoff .nb-lede { grid-column: 1; margin-top: 0; }
@@ -383,7 +388,7 @@ a { color: inherit; }
   .nb-tabs { margin-left: 0 !important; }
   .nb-shell .nb-tabs a { padding: 0 10px; }
 }
-@media (prefers-reduced-motion: reduce) { .nb-shell .nb-tabs a, .nb-shell .primary-link { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .nb-shell .nb-tabs a, .nb-shell .nb-tabs a:nth-child(2), .nb-shell .primary-link { transform: none; } }
 
 /* Short lists the home page shows inside its statement rows. */
 .plain-list { margin: 0; padding-left: 1.2em; }
